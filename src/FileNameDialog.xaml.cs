@@ -31,9 +31,9 @@ namespace MadsKristensen.AddAnyFile
 				SetRandomTip();
 
 				txtName.Focus();
-				txtName.CaretIndex = 0;
+				// txtName.CaretIndex = 0;
 				txtName.Text = DEFAULT_TEXT;
-				txtName.Select(0, txtName.Text.Length);
+				//txtName.Select(0, txtName.Text.Length);
 
 				txtName.PreviewKeyDown += (a, b) =>
 				{
