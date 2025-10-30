@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
@@ -41,6 +43,9 @@ namespace MadsKristensen.AddAnyFile
 				// Add ComboBoxItem with text "David" to ComboBox named txtName
 				txtName.Items.Add("David");
 
+				// Add all directories from the project root to the combobox
+				AddProjectDirectoriesToComboBox();
+
 
 				txtName.PreviewKeyDown += (a, b) =>
 				{
@@ -74,10 +79,69 @@ namespace MadsKristensen.AddAnyFile
 			lblTips.Content = _tips[index];
 		}
 
+		private void AddProjectDirectoriesToComboBox()
+		{
+			try
+			{
+				var activeProject = ProjectHelpers.GetActiveProject();
+				if (activeProject != null)
+				{
+					string projectRoot = activeProject.GetRootFolder();
+					if (!string.IsNullOrEmpty(projectRoot) && Directory.Exists(projectRoot))
+					{
+					var directories = Directory.GetDirectories(projectRoot, "*", SearchOption.AllDirectories)
+						.Select(dir => GetRelativePath(projectRoot, dir))
+						.Where(relPath => !relPath.StartsWith(".") && !relPath.Contains("bin") && !relPath.Contains("obj"))
+						.OrderBy(path => path)
+						.ToList();						foreach (string directory in directories)
+						{
+							txtName.Items.Add(directory.Replace("\\", "/") + "/");
+						}
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				// Log error but don't break the dialog
+				System.Diagnostics.Debug.WriteLine($"Error adding project directories: {ex.Message}");
+			}
+		}
+
 		private void Button_Click(object sender, RoutedEventArgs e)
 		{
 			DialogResult = true;
 			Close();
+		}
+
+		private string GetRelativePath(string fromPath, string toPath)
+		{
+			if (string.IsNullOrEmpty(fromPath) || string.IsNullOrEmpty(toPath))
+				return toPath;
+
+			Uri fromUri = new Uri(AppendDirectorySeparatorChar(fromPath));
+			Uri toUri = new Uri(AppendDirectorySeparatorChar(toPath));
+
+			if (fromUri.Scheme != toUri.Scheme)
+				return toPath;
+
+			Uri relativeUri = fromUri.MakeRelativeUri(toUri);
+			string relativePath = Uri.UnescapeDataString(relativeUri.ToString());
+
+			if (string.Equals(toUri.Scheme, Uri.UriSchemeFile, StringComparison.OrdinalIgnoreCase))
+			{
+				relativePath = relativePath.Replace(Path.AltDirectorySeparatorChar, Path.DirectorySeparatorChar);
+			}
+
+			return relativePath.TrimEnd(Path.DirectorySeparatorChar);
+		}
+
+		private string AppendDirectorySeparatorChar(string path)
+		{
+			if (!Path.HasExtension(path) && !path.EndsWith(Path.DirectorySeparatorChar.ToString()))
+			{
+				return path + Path.DirectorySeparatorChar;
+			}
+			return path;
 		}
 	}
 }
