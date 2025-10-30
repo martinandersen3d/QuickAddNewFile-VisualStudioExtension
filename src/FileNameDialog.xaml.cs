@@ -22,7 +22,7 @@ namespace MadsKristensen.AddAnyFile
 		{
 			InitializeComponent();
 
-			lblFolder.Content = string.Format("{0}/", folder);
+			// lblFolder.Content = string.Format("{0}/", folder);
 
 			Loaded += (s, e) =>
 			{
@@ -30,10 +30,16 @@ namespace MadsKristensen.AddAnyFile
 				Title = Vsix.Name;
 				SetRandomTip();
 
+				txtName.Text = string.Format("{0}/", folder);
 				txtName.Focus();
 				// txtName.CaretIndex = 0;
-				txtName.Text = DEFAULT_TEXT;
+				// txtName.Text = DEFAULT_TEXT;
+				
 				//txtName.Select(0, txtName.Text.Length);
+
+
+				// Add ComboBoxItem with text "David" to ComboBox named txtName
+
 
 				txtName.PreviewKeyDown += (a, b) =>
 				{
