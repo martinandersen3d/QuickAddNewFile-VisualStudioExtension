@@ -39,6 +39,7 @@ namespace MadsKristensen.AddAnyFile
 
 
 				// Add ComboBoxItem with text "David" to ComboBox named txtName
+				txtName.Items.Add("David");
 
 
 				txtName.PreviewKeyDown += (a, b) =>
