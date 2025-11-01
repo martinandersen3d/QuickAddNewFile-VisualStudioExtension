@@ -47,6 +47,9 @@ namespace MadsKristensen.AddAnyFile
 				// Add all directories from the project root
 				AddProjectDirectoriesToList();
 
+				// Show popup with all directories initially
+				UpdateSuggestions(txtName.Text);
+
 				// Add event handlers for text searching and key navigation
 				txtName.TextChanged += TextBox_TextChanged;
 				txtName.PreviewKeyDown += TextBox_PreviewKeyDown;
@@ -161,7 +164,7 @@ namespace MadsKristensen.AddAnyFile
 				suggestionsList.Items.Add(item);
 			}
 
-			// Always keep popup open once it's been opened
+			// Always show popup if there are items to show
 			if (filteredItems.Count > 0)
 			{
 				suggestionPopup.IsOpen = true;
