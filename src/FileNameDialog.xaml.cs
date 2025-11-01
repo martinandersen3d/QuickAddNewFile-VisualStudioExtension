@@ -74,6 +74,7 @@ namespace MadsKristensen.AddAnyFile
 			{
 				if (suggestionsList.Items.Count > 0)
 				{
+					suggestionPopup.IsOpen = true;
 					suggestionsList.Focus();
 					if (suggestionsList.SelectedIndex < 0)
 						suggestionsList.SelectedIndex = 0;
@@ -101,6 +102,11 @@ namespace MadsKristensen.AddAnyFile
 				e.Handled = true;
 			}
 			else if (e.Key == Key.Escape)
+			{
+				txtName.Focus();
+				e.Handled = true;
+			}
+			else if (e.Key == Key.Up && suggestionsList.SelectedIndex == 0)
 			{
 				txtName.Focus();
 				e.Handled = true;
@@ -153,6 +159,12 @@ namespace MadsKristensen.AddAnyFile
 			foreach (string item in filteredItems.Take(10)) // Limit to 10 items for performance
 			{
 				suggestionsList.Items.Add(item);
+			}
+
+			// Always keep popup open once it's been opened
+			if (filteredItems.Count > 0)
+			{
+				suggestionPopup.IsOpen = true;
 			}
 		}
 
