@@ -41,7 +41,7 @@ namespace MadsKristensen.AddAnyFile
 
 
 				// Add ComboBoxItem with text "David" to ComboBox named txtName
-				txtName.Items.Add("David");
+				 txtName.Items.Add("");
 
 				// Add all directories from the project root to the combobox
 				AddProjectDirectoriesToComboBox();
