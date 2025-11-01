@@ -64,7 +64,7 @@ namespace MadsKristensen.AddAnyFile
 				return;
 			}
 
-			string input = PromptForFileName(target.Directory).TrimStart('/', '\\').Replace("/", "\\");
+			string input = PromptForFileName(target).TrimStart('/', '\\').Replace("/", "\\");
 
 			if (string.IsNullOrEmpty(input))
 			{
@@ -337,12 +337,50 @@ namespace MadsKristensen.AddAnyFile
 			return results.ToArray();
 		}
 
-		private string PromptForFileName(string folder)
+		private string PromptForFileName(NewItemTarget target)
 		{
-			DirectoryInfo dir = new DirectoryInfo(folder);
-			// Check if the folder path actually exists as a directory. If not (e.g., when right-clicking on Solution or Project nodes),
-			// use empty string to keep the TextBox clean instead of showing non-directory names.
-			string initialText = Directory.Exists(folder) ? dir.Name : string.Empty;
+			string folder = target.Directory;
+			string initialText = string.Empty;
+			
+			// Check if the folder path actually exists as a directory
+			if (Directory.Exists(folder))
+			{
+				// Calculate relative path from project root
+				if (target.Project != null)
+				{
+					string projectRoot = target.Project.GetRootFolder();
+					if (!string.IsNullOrEmpty(projectRoot) && folder.StartsWith(projectRoot, StringComparison.OrdinalIgnoreCase))
+					{
+						// Ensure both paths end with directory separator for consistent comparison
+						string normalizedProjectRoot = projectRoot.TrimEnd('\\', '/');
+						string normalizedFolder = folder.TrimEnd('\\', '/');
+						
+						if (normalizedFolder.Equals(normalizedProjectRoot, StringComparison.OrdinalIgnoreCase))
+						{
+							// We're at the project root
+							initialText = string.Empty;
+						}
+						else
+						{
+							// Calculate relative path manually
+							string relativePath = normalizedFolder.Substring(normalizedProjectRoot.Length);
+							relativePath = relativePath.TrimStart('\\', '/');
+							initialText = relativePath.Replace('\\', '/');
+						}
+					}
+					else
+					{
+						// Fallback to just the directory name if not under project root
+						initialText = new DirectoryInfo(folder).Name;
+					}
+				}
+				else
+				{
+					// No project context, use directory name
+					initialText = new DirectoryInfo(folder).Name;
+				}
+			}
+			
 			FileNameDialog dialog = new FileNameDialog(initialText)
 			{
 				//IntPtr hwnd = new IntPtr(_dte.MainWindow.HWnd);

@@ -5,12 +5,25 @@
     <Extern href="vsshlids.h"/>
 
     <Commands package="guidAddAnyFilePkg">
+        <Groups>
+            <Group guid="guidAddAnyFileCmdSet" id="itemContextGroup" priority="0x0600">
+                <Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_ITEMNODE"/>
+            </Group>
+        </Groups>
         <Buttons>
             <Button guid="guidAddAnyFileCmdSet" id="cmdidMyCommand" priority="0x0200" type="Button">
                 <Parent guid="guidSHLMainMenu" id="IDG_VS_CTXT_PROJECT_ADD_ITEMS"/>
                 <CommandFlag>DynamicVisibility</CommandFlag>
                 <Strings>
                     <CommandName>QuickAddEmptyFile</CommandName>
+                    <ButtonText>QUICK New Empty File...</ButtonText>
+                </Strings>
+            </Button>
+            <Button guid="guidAddAnyFileCmdSet" id="cmdidMyCommand" priority="0x0600" type="Button">
+                <Parent guid="guidAddAnyFileCmdSet" id="itemContextGroup"/>
+                <CommandFlag>DynamicVisibility</CommandFlag>
+                <Strings>
+                    <CommandName>QuickAddEmptyFileItem</CommandName>
                     <ButtonText>QUICK New Empty File...</ButtonText>
                 </Strings>
             </Button>
@@ -38,6 +51,7 @@
         <!-- This is the guid used to group the menu commands together -->
         <GuidSymbol name="guidAddAnyFileCmdSet" value="{32af8a17-bbbc-4c56-877e-fc6c6575a8cf}">
             <IDSymbol name="cmdidMyCommand" value="0x0100" />
+            <IDSymbol name="itemContextGroup" value="0x0200" />
         </GuidSymbol>
     </Symbols>
 
