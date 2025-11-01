@@ -1,3 +1,37 @@
+# QUICK Add Any File - Visual Studio Extension
+
+QUICK Add Any File to your Visual Studio project
+> This is a fork of [AddNewFile](https://marketplace.visualstudio.com/items?itemName=MadsKristensen.AddNewFile64)
+
+## New Features:
+- **Folder Search:** Quickly navigate to any folder in your project. Just write a part of the name and select it in the popup.
+
+## Undocumentet features:
+- Write the filename: **index.(html,js,css)**, with comma seperator to create 3 files **index.html**, **index.css**, **index.js**. This feature is in the original [AddNewFile](https://marketplace.visualstudio.com/items?itemName=MadsKristensen.AddNewFile64). But not well documented (today)
+
+## Screenshots:
+
+### QUICK Add New File
+
+![alt](art/AddNewFile.gif)
+
+
+### Folder Search
+Write part of the folder name you are looking for, and select the folder.
+
+![alt](art/FolderSearch.gif)
+
+### Add Multiple Files
+Write the filename: **index.(html,js,css)**, with comma seperator to create 3 files **index.html**, **index.css**, **index.js**. 
+
+![alt](art/AddMultiFile.png)
+
+---
+---
+
+
+# Readme from [AddNewFile](https://marketplace.visualstudio.com/items?itemName=MadsKristensen.AddNewFile64)
+
 # Add Any File
 
 **Download** this extension from the [VS Marketplace](https://marketplace.visualstudio.com/items?itemName=MadsKristensen.AddNewFile64)
