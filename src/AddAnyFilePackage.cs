@@ -340,7 +340,10 @@ namespace MadsKristensen.AddAnyFile
 		private string PromptForFileName(string folder)
 		{
 			DirectoryInfo dir = new DirectoryInfo(folder);
-			FileNameDialog dialog = new FileNameDialog(dir.Name)
+			// Check if the folder path actually exists as a directory. If not (e.g., when right-clicking on Solution or Project nodes),
+			// use empty string to keep the TextBox clean instead of showing non-directory names.
+			string initialText = Directory.Exists(folder) ? dir.Name : string.Empty;
+			FileNameDialog dialog = new FileNameDialog(initialText)
 			{
 				//IntPtr hwnd = new IntPtr(_dte.MainWindow.HWnd);
 				//System.Windows.Window window = (System.Windows.Window)HwndSource.FromHwnd(hwnd).RootVisual;
