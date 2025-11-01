@@ -156,7 +156,9 @@ namespace MadsKristensen.AddAnyFile
 			}
 			else
 			{
-				file = new FileInfo(Path.Combine(target.Directory, name));
+				// Use project root instead of target directory to avoid duplicate paths
+				string basePath = target.Project?.GetRootFolder() ?? target.Directory;
+				file = new FileInfo(Path.Combine(basePath, name));
 			}
 
 			// Make sure the directory exists before we create the file. Don't use
@@ -297,7 +299,9 @@ namespace MadsKristensen.AddAnyFile
 
 			// Make sure the directory exists before we add it to the project. Don't
 			// use `PackageUtilities.EnsureOutputPath()` because it can silently fail.
-			string targetFolder = Path.Combine(target.Directory, name);
+			// Use project root instead of target directory to avoid duplicate paths
+			string basePath = target.Project?.GetRootFolder() ?? target.Directory;
+			string targetFolder = Path.Combine(basePath, name);
 			Directory.CreateDirectory(targetFolder);
 			ProjectHelpers.AddFolders(target.Project, targetFolder);
 		}
